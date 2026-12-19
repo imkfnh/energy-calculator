@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon.PNG">
 <meta charset="utf-8">
 <title>Energy calculator</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Energy">
 <meta name="theme-color" content="#16132a">
+
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.PNG">
+
+<link rel="icon" type="image/png" href="icon.PNG">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
@@ -54,11 +58,6 @@ input{flex:1;min-width:0;background:none;border:0;color:var(--text);font:inherit
 @media (prefers-reduced-motion:no-preference){.chip,.combo{transition:background .15s,border-color .15s}}
 </style>
 </head>
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
-}
-</script>
 <body>
 <main>
   <h1>Energy calculator</h1>
@@ -221,6 +220,11 @@ function calc(){
   r.innerHTML=`<div class="big">${fmt(v)}<em>${t.unit}</em></div>${also?`<div class="also">${also}</div>`:''}`;
 }
 renderTargets();
+
+// ---- offline support ----
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+}
 </script>
 </body>
 </html>
