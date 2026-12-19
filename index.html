@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.PNG">
 <meta charset="utf-8">
 <title>Energy calculator</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -52,6 +54,11 @@ input{flex:1;min-width:0;background:none;border:0;color:var(--text);font:inherit
 @media (prefers-reduced-motion:no-preference){.chip,.combo{transition:background .15s,border-color .15s}}
 </style>
 </head>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+}
+</script>
 <body>
 <main>
   <h1>Energy calculator</h1>
