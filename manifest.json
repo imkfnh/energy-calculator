@@ -1,0 +1,19 @@
+{
+  "name": "Energy calculator",
+  "short_name": "Energy",
+  "description": "Convert and calculate Wh, mAh, watts, amps, volts, and runtime.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#16132a",
+  "theme_color": "#16132a",
+  "icons": [
+    {
+      "src": "icon.PNG",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
